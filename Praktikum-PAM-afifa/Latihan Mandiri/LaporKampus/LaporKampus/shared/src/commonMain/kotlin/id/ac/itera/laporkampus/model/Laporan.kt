@@ -1,17 +1,17 @@
 package id.ac.itera.laporkampus.model
 
 enum class StatusLaporan {
-    BARU,
-    PROSES,
-    SELESAI,
-    DITOLAK
+    Baru,
+    Proses,
+    Selesai,
+    Ditolak
 }
 
 fun StatusLaporan.label(): String = when (this) {
-    StatusLaporan.BARU -> "Baru"
-    StatusLaporan.PROSES -> "Proses"
-    StatusLaporan.SELESAI -> "Selesai"
-    StatusLaporan.DITOLAK -> "Ditolak"
+    StatusLaporan.Baru -> "Baru"
+    StatusLaporan.Proses -> "Proses"
+    StatusLaporan.Selesai    -> "Selesai"
+    StatusLaporan.Ditolak -> "Ditolak"
 }
 
 data class Laporan(
@@ -19,7 +19,7 @@ data class Laporan(
     val judul: String,
     val lokasi: String,
     val fotoUrl: String? = null,
-    val status: StatusLaporan = StatusLaporan.BARU
+    val status: StatusLaporan = StatusLaporan.Baru
 )
 
 fun Laporan.ringkas(): String = "$judul ($lokasi) - ${status.label()}"
