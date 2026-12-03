@@ -7,10 +7,10 @@ class LaporanTest {
 
     @Test
     fun testStatusLaporanLabel() {
-        assertEquals("Baru", StatusLaporan.BARU.label())
-        assertEquals("Proses", StatusLaporan.PROSES.label())
-        assertEquals("Selesai", StatusLaporan.SELESAI.label())
-        assertEquals("Ditolak", StatusLaporan.DITOLAK.label())
+        assertEquals("Baru", StatusLaporan.Baru.label())
+        assertEquals("Proses", StatusLaporan.Proses.label())
+        assertEquals("Selesai", StatusLaporan.Selesai.label())
+        assertEquals("Ditolak (Foto kurang jelas)", StatusLaporan.Ditolak("Foto kurang jelas").label())
     }
 
     @Test
@@ -19,8 +19,16 @@ class LaporanTest {
             id = 1,
             judul = "Jalan Berlubang",
             lokasi = "Gedung C",
-            status = StatusLaporan.PROSES,
+            status = StatusLaporan.Proses,
         )
         assertEquals("Jalan Berlubang (Gedung C) - Proses", laporan.ringkas())
+
+        val laporanDitolak = Laporan(
+            id = 2,
+            judul = "Lampu Mati",
+            lokasi = "Gedung D",
+            status = StatusLaporan.Ditolak("Bukan area kampus"),
+        )
+        assertEquals("Lampu Mati (Gedung D) - Ditolak (Bukan area kampus)", laporanDitolak.ringkas())
     }
 }

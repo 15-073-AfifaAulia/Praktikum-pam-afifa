@@ -1,17 +1,17 @@
 package id.ac.itera.laporkampus.model
 
-enum class StatusLaporan {
-    Baru,
-    Proses,
-    Selesai,
-    Ditolak
+sealed interface StatusLaporan {
+    data object Baru : StatusLaporan
+    data object Proses : StatusLaporan
+    data object Selesai : StatusLaporan
+    data class Ditolak(val alasan: String) : StatusLaporan
 }
 
 fun StatusLaporan.label(): String = when (this) {
     StatusLaporan.Baru -> "Baru"
     StatusLaporan.Proses -> "Proses"
-    StatusLaporan.Selesai    -> "Selesai"
-    StatusLaporan.Ditolak -> "Ditolak"
+    StatusLaporan.Selesai -> "Selesai"
+    is StatusLaporan.Ditolak -> "Ditolak (${this.alasan})"
 }
 
 data class Laporan(
@@ -19,7 +19,7 @@ data class Laporan(
     val judul: String,
     val lokasi: String,
     val fotoUrl: String? = null,
-    val status: StatusLaporan = StatusLaporan.Baru
+    val status: StatusLaporan = StatusLaporan.Baru,
 )
 
 fun Laporan.ringkas(): String = "$judul ($lokasi) - ${status.label()}"
