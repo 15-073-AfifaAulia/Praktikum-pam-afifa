@@ -18,7 +18,7 @@ class KegiatanTest {
             waktuSelesai = "18:00",
             ruangan = "Gedung E201",
             ukm = ukm,
-            status = StatusKegiatan.MENDATANG,
+            status = StatusKegiatan.Mendatang,
         )
 
         assertEquals("Latihan Rutin Musik", kegiatan.namaKegiatan)
