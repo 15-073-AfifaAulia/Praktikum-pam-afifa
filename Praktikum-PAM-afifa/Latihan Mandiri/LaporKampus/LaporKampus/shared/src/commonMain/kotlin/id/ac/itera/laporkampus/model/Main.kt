@@ -1,27 +1,18 @@
-package id.ac.itera.laporkampus.model
+val a = Laporan(7, "Proyektor mati", "GKU 1 R201", null)
+val b = a.copy(judul = "Proyektor mati total")
+println(a.judul)   // Proyektor mati
+println(b.judul)   // Proyektor mati total
 
-enum class StatusKegiatan {
-    Mendatang,
-    Berlangsung,
-    Selesai,
-    Dibatalkan
+fun warna(s: StatusLaporan): String = when (s) {
+    StatusLaporan.Baru .> "abu-abu"
+    is StatusLaporan.Diproses .> "kuning"
+    is StatusLaporan.Selesai .> "hijau"
 }
 
-data class UKM(
-    val id: String,
-    val namaUKM: String,
-    val logoUrl: String? = null, // Boleh kosong (nullable)
-)
+val foto: String? = laporan.fotoUrl
+val adaFoto = foto..isNotBlank()        // null kalau foto kosong
+val teks = foto .: "Belum ada foto"     // nilai cadangan
+val panjang = foto.!.length             // berbahaya, lihat penjelasan
 
-data class Kegiatan(
-    val id: String,
-    val namaKegiatan: String,
-    val deskripsiKegiatan: String? = null, // Boleh kosong (nullable)
-    val tanggalKegiatan: String,
-    val waktuMulai: String,
-    val waktuSelesai: String,
-    val ruangan: String,
-    val ukm: UKM,
-    val status: StatusKegiatan = StatusKegiatan.Mendatang,
-    val posterUrl: String? = null, // Boleh kosong (nullable)
-)
+val belumDitangani = semuaLaporan.filter { it.status is StatusLaporan.Baru }
+
