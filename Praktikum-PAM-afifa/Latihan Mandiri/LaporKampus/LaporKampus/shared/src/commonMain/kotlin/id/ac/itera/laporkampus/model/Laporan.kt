@@ -23,3 +23,5 @@ data class Laporan(
 )
 
 fun Laporan.ringkas(): String = "$judul ($lokasi) - ${status.label()}"
+
+fun Laporan.adaFoto(): Boolean = fotoUrl != null

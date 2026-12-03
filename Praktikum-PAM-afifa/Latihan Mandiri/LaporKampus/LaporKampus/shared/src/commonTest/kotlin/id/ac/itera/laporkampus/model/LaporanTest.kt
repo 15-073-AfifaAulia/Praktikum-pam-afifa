@@ -2,6 +2,8 @@ package id.ac.itera.laporkampus.model
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class LaporanTest {
 
@@ -30,5 +32,14 @@ class LaporanTest {
             status = StatusLaporan.Ditolak("Bukan area kampus"),
         )
         assertEquals("Lampu Mati (Gedung D) - Ditolak (Bukan area kampus)", laporanDitolak.ringkas())
+    }
+
+    @Test
+    fun testAdaFoto() {
+        val denganFoto = Laporan(id = 1, judul = "Fasilitas Rusak", lokasi = "Lab", fotoUrl = "https://example.com/foto.jpg")
+        val tanpaFoto = Laporan(id = 2, judul = "Fasilitas Rusak", lokasi = "Lab", fotoUrl = null)
+
+        assertTrue(denganFoto.adaFoto())
+        assertFalse(tanpaFoto.adaFoto())
     }
 }
