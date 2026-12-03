@@ -7,9 +7,19 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withContext
 
-class LaporanRepository {
+class LaporanExt {
+
+    val aliran: Flow<Int> = flow {
+        emit(1)
+        delay(500)
+        emit(2)
+        delay(500)
+        emit(3)
+    }
 
     suspend fun ambilLaporan(): List<Laporan> {
         delay(1000)

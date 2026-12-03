@@ -11,7 +11,7 @@ class LaporanRepositoryTest {
 
     @Test
     fun testPengukuranWaktuEksekusi() = runBlocking {
-        val repo = LaporanRepository()
+        val repo = LaporanExt()
 
         // 1. Eksekusi Berurutan
         val markBerurutan = TimeSource.Monotonic.markNow()
@@ -39,9 +39,33 @@ class LaporanRepositoryTest {
 
     @Test
     fun testMuatDetail() = runBlocking {
-        val repo = LaporanRepository()
+        val repo = LaporanExt()
         val detail = repo.muatDetail(1)
         assertNotNull(detail)
         assertEquals("Lampu Mati", detail.judul)
+    }
+
+    @Test
+    fun testAliranCollectDuaKali() = runBlocking {
+        val repo = LaporanExt()
+        val list1 = mutableListOf<Int>()
+        val list2 = mutableListOf<Int>()
+
+        val mark1 = TimeSource.Monotonic.markNow()
+        repo.aliran.collect { list1.add(it) }
+        val durasi1 = mark1.elapsedNow().inWholeMilliseconds
+
+        val mark2 = TimeSource.Monotonic.markNow()
+        repo.aliran.collect { list2.add(it) }
+        val durasi2 = mark2.elapsedNow().inWholeMilliseconds
+
+        println("=== HASIL COLLECT FLOW 2 KALI ===")
+        println("Collect Pertama : $list1 (Durasi: $durasi1 ms)")
+        println("Collect Kedua   : $list2 (Durasi: $durasi2 ms)")
+
+        assertEquals(listOf(1, 2, 3), list1)
+        assertEquals(listOf(1, 2, 3), list2)
+        assertTrue(durasi1 in 900..1500)
+        assertTrue(durasi2 in 900..1500)
     }
 }
