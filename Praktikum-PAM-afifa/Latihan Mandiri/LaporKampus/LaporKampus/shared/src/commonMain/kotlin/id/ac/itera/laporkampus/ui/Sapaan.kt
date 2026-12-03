@@ -1,4 +1,4 @@
-package id.ac.itera.laporkampus.ui // Sesuaikan dengan package proyek Anda
+package id.ac.itera.laporkampus.ui
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -10,4 +10,9 @@ fun SapaanPelapor(nama: String) {
         text = "Halo, $nama",
         fontSize = 24.sp
     )
+}
+
+// Fungsi biasa tanpa @Composable -> akan memunculkan garis merah
+fun fungsiBiasa() {
+    SapaanPelapor(nama = "Bintang")
 }
