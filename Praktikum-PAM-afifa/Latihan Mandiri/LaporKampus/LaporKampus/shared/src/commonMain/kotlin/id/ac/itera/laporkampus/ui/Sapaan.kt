@@ -12,7 +12,8 @@ fun SapaanPelapor(nama: String) {
     )
 }
 
-// Fungsi biasa tanpa @Composable -> akan memunculkan garis merah
+// Fungsi biasa tanpa @Composable akan memunculkan garis merah
+@Composable
 fun fungsiBiasa() {
     SapaanPelapor(nama = "Bintang")
 }
