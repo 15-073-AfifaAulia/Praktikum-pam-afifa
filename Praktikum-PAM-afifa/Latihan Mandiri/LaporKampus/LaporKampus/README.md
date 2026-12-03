@@ -19,12 +19,9 @@
 
 ## Tangkapan Layar Aplikasi (Screenshots)
 
-### 1. Target Android
-
-![Tampilan Android](android.png)
-
-### 2. Target Desktop (JVM)
-![Tampilan Desktop](desktop.png)
+| Target Android | Target Desktop (JVM) |
+| :---: | :---: |
+| <img src="android.png" width="300" alt="Tampilan Android"> | <img src="desktop.png" width="450" alt="Tampilan Desktop"> |
 
 ---
 
