@@ -7,7 +7,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// Fungsi simulasi ambilLaporan (delay 1000 ms)
+// fungsi simulasi ambilLaporan (delay 1000 ms)
 suspend fun ambilLaporan(): List<Laporan> {
     delay(1000)
     return listOf(
@@ -15,7 +15,7 @@ suspend fun ambilLaporan(): List<Laporan> {
     )
 }
 
-// Fungsi simulasi ambilRiwayat (delay 1500 ms - diubah dari 800 ms)
+// fungsi simulasi ambilRiwayat (delay 1500 ms - diubah dari 800 ms)
 suspend fun ambilRiwayat(): List<Laporan> {
     delay(1500)
     return listOf(
@@ -23,7 +23,7 @@ suspend fun ambilRiwayat(): List<Laporan> {
     )
 }
 
-// Contoh launch: "kerjakan ini, aku tidak butuh hasilnya" (fire and forget)
+// Contoh launch (fire and forget)
 suspend fun contohLaunch() = coroutineScope {
     launch {
         val data = ambilLaporan()
@@ -31,7 +31,7 @@ suspend fun contohLaunch() = coroutineScope {
     }
 }
 
-// Contoh async: "kerjakan ini, nanti aku ambil hasilnya dengan await"
+// contoh async
 suspend fun contohAsync(): List<Laporan> = coroutineScope {
     val laporanDeferred = async { ambilLaporan() }
     val riwayatDeferred = async { ambilRiwayat() }

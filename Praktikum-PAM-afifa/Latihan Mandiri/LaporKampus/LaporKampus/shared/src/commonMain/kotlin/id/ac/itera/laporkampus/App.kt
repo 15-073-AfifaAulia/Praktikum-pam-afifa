@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import id.ac.itera.laporkampus.ui.SapaanPelapor
 import org.jetbrains.compose.resources.painterResource
 
 import laporkampus.shared.generated.resources.Res
@@ -35,6 +36,9 @@ fun App() {
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            SapaanPelapor(nama = "Bintang")
+            Spacer(modifier = Modifier.height(16.dp))
+
             Button(onClick = { showContent = !showContent }) {
                 Text(if (showContent) "Sembunyikan" else "Tampilkan Teks")
             }
